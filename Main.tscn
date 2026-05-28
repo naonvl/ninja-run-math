@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://b8ydwfl2rqw0q"]
+
+[ext_resource type="Script" uid="uid://bwh20334uwpc1" path="res://main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://cxab1" path="res://Player.tscn" id="1_play"]
+[ext_resource type="Texture2D" uid="uid://dvkc8s0n1bmh4" path="res://assets/ground.jpeg" id="3_dirt"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_1"]
+sun_disk_scale = 10.0
+ground_color = Color(0.1, 0.5, 0.8, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("PhysicalSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+tonemap_mode = 2
+tonemap_exposure = 1.2
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(20, 1, 1000)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_texture = ExtResource("3_dirt")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(20, 1, 1000)
+
+[node name="Main" type="Node3D" unique_id=338619714]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2015781736]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=489986002]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 10, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+light_energy = 1.5
+shadow_enabled = true
+shadow_blur = 1.5
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1037614730]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=654020274]
+shape = SubResource("BoxShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1707775568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00086069107, 0.0036156178, -0.002055645)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Player" parent="." unique_id=14874504 instance=ExtResource("1_play")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="ObstacleSpawner" type="Node3D" parent="." unique_id=912493684]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1665261748]
+
+[node name="TopUI" type="Control" parent="HUD" unique_id=1437485071]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -455.0
+offset_bottom = -229.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ScrollBg" type="TextureRect" parent="HUD/TopUI" unique_id=1407427197]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -20.0
+offset_right = -120.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.3, 1.3)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ProblemLabel" type="Label" parent="HUD/TopUI" unique_id=579150409]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_top = 30.0
+offset_right = 75.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 80
+text = "1 + 1 = ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomUI" type="Control" parent="HUD" unique_id=462501286]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/BottomUI" unique_id=1652385244]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_right = -40.0
+offset_bottom = -40.0
+theme_override_constants/separation = 30
+
+[node name="ProfileRect" type="TextureRect" parent="HUD/BottomUI/HBoxContainer" unique_id=1200934557]
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ScoreContainer" type="VBoxContainer" parent="HUD/BottomUI/HBoxContainer" unique_id=1255822936]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="HUD/BottomUI/HBoxContainer/ScoreContainer" unique_id=564706147]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 70
+text = "Score: 0"
+horizontal_alignment = 2
